@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gesture Studio</title><link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">✳ <span>Gesture Studio</span></a><span class="header-note">Hugging Face · Vision lab</span><span id="model-status" class="pill">Model offline</span></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">INTERACTIVE COMPUTER VISION</p><h1>Your hands. A new language.</h1><p>Explore hand gesture recognition, live from your camera.</p></div><button id="load-model" class="secondary">Load model ↗</button></div>
+    <div id="notice" role="status" aria-live="polite">Load the model to begin. The first run downloads the weights from Hugging Face.</div>
+    <div class="workspace">
+      <section class="panel camera-panel">
+        <div class="panel-head"><h2>Camera workspace</h2><span id="stream-status" class="muted">Standby</span></div>
+        <div class="viewport">
+          <video id="video" autoplay playsinline muted hidden></video><img id="uploaded" alt="Selected image for gesture recognition" hidden>
+          <div id="empty"><div class="hand">✋</div><h3>Give your camera a wave</h3><p>Show one hand clearly in the frame.<br>Good lighting makes a difference.</p><button id="start-camera" class="primary">Enable camera</button><span>Camera permission is requested when you start.</span></div>
+          <div class="view-label">LIVE INPUT <span id="input-size">—</span></div>
+        </div>
+        <div class="camera-controls"><label class="camera-choice" for="camera-select">Camera<select id="camera-select"><option value="">Default camera</option></select></label><button id="toggle-camera" class="secondary" disabled>Stop camera</button><label class="upload secondary">Upload image<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="check"><input type="checkbox" id="mirror" checked> Mirror preview</label></div>
+        <div class="tip"><span>↗</span><p>Keep one hand prominent against a simple background. This classifier can predict a gesture even when no hand is visible.</p></div>
+      </section>
+      <aside class="panel results-panel"><div class="panel-head"><h2>Recognition</h2><span class="dot"></span></div><p class="eyebrow">CURRENT GESTURE</p><div id="gesture-icon" class="gesture-icon">◎</div><h3 id="gesture-name">Waiting for input</h3><p id="gesture-detail" class="muted">Start your camera or upload an image</p><div class="confidence"><span>Confidence</span><strong id="confidence">—</strong></div><div class="track"><div id="confidence-bar"></div></div><div class="divider"></div><h4>Top predictions</h4><div id="predictions" class="predictions"><p class="muted">Results will appear here.</p></div><div class="metrics"><div><span>Inference</span><strong id="latency">—</strong></div><div><span>Processed</span><strong id="frames">0</strong></div><div><span>Device</span><strong id="device">—</strong></div></div></aside>
+      <section class="panel settings"><div class="panel-head"><h2>Session settings</h2></div><label for="threshold">Confidence threshold <output id="threshold-value">60%</output></label><input id="threshold" type="range" min="10" max="95" value="60"><p class="muted">Predictions below this score are marked uncertain.</p><label for="interval">Frame interval <output id="interval-value">500 ms</output></label><input id="interval" type="range" min="100" max="2000" step="100" value="500"><p class="muted">Each frame waits for the previous result. Actual speed depends on your hardware.</p><a id="model-link" href="https://huggingface.co/dima806/hand_gestures_image_detection" target="_blank" rel="noreferrer">View model on Hugging Face ↗</a></section>
+      <section class="panel history-panel"><div class="panel-head"><h2>Gesture timeline</h2><div><button id="clear" class="text-button">Clear</button><button id="export" class="text-button">Export CSV ↓</button></div></div><p class="muted history-note">Confident gesture changes in this session · latest 100 events</p><div class="table-scroll"><table><thead><tr><th>TIME</th><th>GESTURE</th><th>CONFIDENCE</th><th>INFERENCE</th></tr></thead><tbody id="history"><tr><td colspan="4" class="empty-history">Your first gesture starts the timeline.</td></tr></tbody></table></div></section>
+    </div><footer><span>Gesture Studio</span><span>Local inference · Camera frames are processed by your local Python server</span></footer>
+  </main>
+</body></html>
